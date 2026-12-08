@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "china-sourcing-sdk"
+version = "1.0.0"
+description = "Zero-dependency bilingual (EN/ZH) Python SDK for 1688 wholesale, Goofish (Xianyu), AliExpress & Lazada sourcing via Apify."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "JiStudio", email = "dev@jistudio.dev"}]
+keywords = ["1688", "goofish", "xianyu", "aliexpress", "lazada", "dropshipping", "apify"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://jistudiodev.github.io/china-sourcing-1688-goofish/"
+Repository = "https://github.com/jistudiodev/china-ecommerce-sourcing-sdk"
+Documentation = "https://jistudiodev.github.io/china-sourcing-1688-goofish/"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["china_sourcing_sdk*"]

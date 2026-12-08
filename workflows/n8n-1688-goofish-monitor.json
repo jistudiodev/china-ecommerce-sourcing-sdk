@@ -1,0 +1,64 @@
+{
+  "name": "JiStudio — 1688 & Goofish Automated Price Sourcing Monitor",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Daily Sourcing Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "Query 1688 Wholesale",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/jistudio~1688-wholesale-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"mode\":\"search\",\"keyword\":\"bluetooth earbuds\",\"maxItems\":5}"
+      }
+    }
+  ],
+  "connections": {
+    "Daily Sourcing Check": {
+      "main": [
+        [
+          {
+            "node": "Query 1688 Wholesale",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
